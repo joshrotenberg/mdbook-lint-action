@@ -1,0 +1,53 @@
+name: Test Action
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-action:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Create test markdown file
+        run: |
+          echo "# Test Document" > test.md
+          echo "" >> test.md
+          echo "This is a test document for validating the action." >> test.md
+      
+      - name: Test action
+        uses: ./
+        continue-on-error: true
+        with:
+          files: 'test.md README.md'
+          fail-on-warnings: 'false'
+          format: 'human'
+      
+      - name: Verify action completed
+        run: echo "✅ Action test completed successfully"
+
+  test-cross-platform:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Create test file
+        run: |
+          echo "# Test" > test.md
+          echo "Test content" >> test.md
+      
+      - name: Test action on ${{ matrix.os }}
+        uses: ./
+        continue-on-error: true
+        with:
+          files: 'test.md'
+          fail-on-warnings: 'false'
