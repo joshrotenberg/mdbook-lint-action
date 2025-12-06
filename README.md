@@ -8,7 +8,8 @@ A GitHub Action for fast markdown linting in mdBook projects using [mdbook-lint]
 ## Features
 
 - **Fast Performance**: Built in Rust for high-speed markdown processing
-- **Comprehensive Rules**: 59 standard markdown rules (MD001-MD059) + 4 mdBook-specific rules (MDBOOK001-004)  
+- **80+ Linting Rules**: 55 standard markdown rules, 18 mdBook-specific rules, and 10 content quality rules
+- **Auto-fix Support**: Many rules support automatic fixes with `--fix`
 - **Security Integration**: SARIF output support for GitHub Security tab
 - **Cross-Platform**: Supports Linux, Windows, and macOS runners
 - **Zero Dependencies**: Uses prebuilt binaries, no need to install Rust or other tools
@@ -157,21 +158,42 @@ allowed-languages = ["bash", "rust", "yaml"]
 
 ## Rules Reference
 
+The action supports 80+ rules across three categories:
+
 ### Standard Markdown Rules (MD001-MD059)
 
-The action supports all 59 standard markdown rules from the original markdownlint specification. Common rules include:
+55 markdownlint-compatible rules for general markdown quality:
 
 - **MD001**: Heading levels should only increment by one level at a time
 - **MD013**: Line length should not exceed configured maximum  
 - **MD040**: Fenced code blocks should have a language specified
 - **MD047**: Files should end with a single newline character
+- And many more...
 
-### mdBook-Specific Rules (MDBOOK001-004)
+### mdBook-Specific Rules (MDBOOK001-025)
 
-- **MDBOOK001**: SUMMARY.md should follow mdBook structure requirements
-- **MDBOOK002**: Internal links should resolve to existing files
-- **MDBOOK003**: SUMMARY.md should follow proper formatting
-- **MDBOOK004**: Prevent duplicate anchor names within documents
+18 rules specific to mdBook projects:
+
+- **MDBOOK001**: Fenced code blocks should have language tags
+- **MDBOOK002**: Relative links should point to existing files
+- **MDBOOK003**: SUMMARY.md structure validation
+- **MDBOOK004**: Heading title uniqueness across documents
+- **MDBOOK005**: Orphaned files detection
+- **MDBOOK006**: Cross-reference link validation
+- **MDBOOK007**: Include file validation
+- And more for Rust code blocks, templates, and mdBook directives...
+
+### Content Quality Rules (CONTENT001-011)
+
+10 rules for documentation quality:
+
+- **CONTENT001**: No TODO/FIXME comments
+- **CONTENT002**: No placeholder text
+- **CONTENT003**: Minimum chapter content
+- **CONTENT006**: No broken internal links
+- **CONTENT007**: Consistent terminology
+- **CONTENT010**: Link text quality (no "click here")
+- **CONTENT011**: Use present tense in documentation
 
 Run `mdbook-lint rules --detailed` locally to see all available rules.
 
